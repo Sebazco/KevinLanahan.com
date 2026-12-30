@@ -21,7 +21,7 @@ Open the link in the invitation email and sign in with the same email address.
 
 - **Blog posts:** add an entry, fill in the title and date, write the post and save.
   Turn off "Show on the site" to keep a post out of the blog for now.
-- **Books:** add an entry for each book and choose a cover colour and picture.
+- **Books:** add an entry for each book and choose a cover color and picture.
 - **About me and tagline:** the introduction and the line under the name.
 
 Changes appear on the site a few minutes after saving.

@@ -76,7 +76,7 @@ content:
         description: Optional. Must start with https://
         type: string
       - name: cloth
-        label: Cover colour
+        label: Cover color
         type: select
         default: moss
         options:
