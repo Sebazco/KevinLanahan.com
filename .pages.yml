@@ -1,0 +1,117 @@
+# What Kevin sees in the editor at https://app.pagescms.org
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  categories: [image]
+  rename: safe
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    subfolders: false
+    view:
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: tags
+        label: Tags
+        description: Optional. One or two words each, such as nature or research.
+        type: string
+        list: true
+      - name: published
+        label: Show on the site
+        description: Turn this off to keep a post out of the blog while you work on it. The file can still be found on GitHub.
+        type: boolean
+        default: true
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: books
+    label: Books
+    type: collection
+    path: _books
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      fields: [title, status, year]
+      primary: title
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: finished
+        options:
+          values:
+            - { value: finished, label: Finished }
+            - { value: writing, label: Still writing }
+      - name: year
+        label: Year finished
+        type: string
+      - name: blurb
+        label: What it's about
+        type: text
+      - name: link
+        label: Link to read or buy it
+        description: Optional. Must start with https://
+        type: string
+      - name: cloth
+        label: Cover colour
+        type: select
+        default: moss
+        options:
+          values:
+            - { value: moss, label: Moss }
+            - { value: cedar, label: Cedar }
+            - { value: bark, label: Bark }
+            - { value: lake, label: Lake }
+            - { value: berry, label: Berry }
+            - { value: ochre, label: Dark ochre }
+      - name: pic
+        label: Cover picture
+        type: select
+        default: fern
+        options:
+          values:
+            - { value: fern, label: Fern }
+            - { value: pines, label: Pines }
+            - { value: moon, label: Moon over hills }
+            - { value: mushroom, label: Mushroom }
+            - { value: river, label: River valley }
+            - { value: bird, label: Feather }
+
+  - name: site
+    label: About me and tagline
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: tagline
+        label: Line under the name
+        type: string
+      - name: bio
+        label: About me
+        type: rich-text

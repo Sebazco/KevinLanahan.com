@@ -1,0 +1,7 @@
+title: Kevin Lanahan
+collections:
+  books:
+    output: false
+future: true # a post dated today shows straight away in every time zone
+exclude:
+  - README.md

@@ -2,48 +2,39 @@
 
 The website of author Kevin Lanahan: finished works, a running blog and a little about me.
 
-It is a plain website with no build step. Open `index.html` in a browser to see it.
+GitHub Pages builds the site from the files here. Books, posts and the introduction are
+written in [Pages CMS](https://app.pagescms.org), a separate writing screen that saves to
+this repository.
+
+## One-time setup (repository owner)
+
+1. **Turn on the website.** In this repository, open Settings, then Pages. Under "Build and
+   deployment", choose "Deploy from a branch", pick `main` and `/ (root)`, and save.
+2. **Connect the editor.** Sign in at https://app.pagescms.org with GitHub, install its GitHub
+   App for this repository only, then open SiteMake.
+3. **Invite Kevin.** In Pages CMS, open Collaborators, choose "Invite collaborator" and enter
+   his email address. He does not need a GitHub account.
+
+## Writing (Kevin)
+
+Open the link in the invitation email and sign in with the same email address.
+
+- **Blog posts:** add an entry, fill in the title and date, write the post and save.
+  Turn off "Show on the site" to keep a post out of the blog for now.
+- **Books:** add an entry for each book and choose a cover colour and picture.
+- **About me and tagline:** the introduction and the line under the name.
+
+Changes appear on the site a few minutes after saving.
+
+Until you save, a draft stays only in the browser you are writing in.
+
+This repository is public, so everything saved is public too, including posts that are not
+shown on the site.
+
+## What is where
 
 - `index.html`: the page, its styles and its drawings
-- `content.js`: the words on the site (name, bio, books and blog posts)
-
-## Adding to the site
-
-Edit `content.js`. Put each new entry between the square brackets, with a comma after it.
-
-A book, inside `books: [ ]`:
-
-```js
-{
-  title: "Book title",
-  status: "finished",        // or "writing"
-  year: "2024",
-  blurb: "A short description.",
-  link: "https://example.com/book",   // optional
-  cloth: "moss",             // moss, cedar, bark, lake, berry or ochre
-  pic: "pines"               // fern, pines, moon, mushroom, river or bird (a feather)
-},
-```
-
-A blog post, inside `posts: [ ]`:
-
-```js
-{
-  id: "first-post",          // letters, numbers and hyphens, different for every post
-  title: "Post title",
-  published: "2026-12-30",
-  tags: ["nature"],
-  body: `The first paragraph.
-
-The second, with *italics*, **bold** and a [link](https://example.com).`
-},
-```
-
-The introduction goes between the backticks after `bio:`. Posts and the introduction
-also accept `## Heading`, `> quote` and `- list item` lines. A backtick inside the text
-needs a backslash before it.
-
-## Putting it online with GitHub Pages
-
-In the repository, open Settings, then Pages. Under "Build and deployment", choose
-"Deploy from a branch", pick `main` and `/ (root)`, and save.
+- `_posts/`, `_books/`, `_data/site.yml`: the words on the site
+- `assets/uploads/`: pictures added to posts
+- `content.js`: gathers the words for the page when the site is built; nothing to edit
+- `.pages.yml`: the forms shown in Pages CMS

@@ -1,14 +1,20 @@
-// Everything readers see on the site is kept here. See README.md for how to add to it.
+---
+---
+{%- comment -%} Built by GitHub Pages from _data/site.yml, _books and _posts. Nothing to edit here. {%- endcomment -%}
 window.SITE_CONTENT = {
   site: {
-    name: "Kevin Lanahan",
-    tagline: "Finished works, a running blog and a little about me",
-    bio: ``
+    name: {{ site.data.site.name | jsonify }},
+    tagline: {{ site.data.site.tagline | jsonify }},
+    bio: {{ site.data.site.bio | markdownify | strip | jsonify }}
   },
-
   books: [
+    {%- for b in site.books %}
+    { title: {{ b.title | jsonify }}, status: {{ b.status | jsonify }}, year: {{ b.year | jsonify }}, blurb: {{ b.blurb | jsonify }}, link: {{ b.link | jsonify }}, cloth: {{ b.cloth | jsonify }}, pic: {{ b.pic | jsonify }} },
+    {%- endfor %}
   ],
-
   posts: [
+    {%- for p in site.posts %}
+    { id: {{ p.path | split: "/" | last | split: "." | first | jsonify }}, title: {{ p.title | jsonify }}, date: {{ p.date | date: "%Y-%m-%d" | jsonify }}, tags: {{ p.tags | jsonify }}, html: {{ p.content | strip | jsonify }} },
+    {%- endfor %}
   ]
 };
